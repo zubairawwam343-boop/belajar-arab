@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belajar Bahasa Arab - Kelas 3 MI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#0f9d8a;--pd:#0b7466;--a:#ffb703;--r:#ef476f;--b:#3a86ff;--bg:#f2fbf8;--card:#fff;--tx:#18323a;--mu:#5b7a82;--ok:#2ecc71;--bad:#ef476f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:76px}
+.ar{font-family:Amiri,'Traditional Arabic',serif;direction:rtl;line-height:1.7}
+header{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+header h1{font-size:1.05rem;margin:0;flex:1;line-height:1.2}
+header small{opacity:.85;font-weight:400;display:block;font-size:.72rem}
+.stars{background:rgba(255,255,255,.2);padding:4px 10px;border-radius:20px;font-weight:800;font-size:.9rem;white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 12px #0002;z-index:6}
+nav button{flex:1;border:0;background:none;padding:8px 2px 9px;font:inherit;font-size:.7rem;color:var(--mu);font-weight:700;cursor:pointer}
+nav button span{display:block;font-size:1.35rem}
+nav button.on{color:var(--p)}
+h2{margin:6px 0 12px;font-size:1.2rem}
+.hero{background:#fff;border-radius:20px;padding:16px;box-shadow:0 3px 10px #0001;text-align:center;margin-bottom:14px}
+.hero .ar{font-size:2rem;color:var(--pd);font-weight:700}
+.hero input{font:inherit;padding:9px 12px;border-radius:12px;border:2px solid #cfe9e4;width:100%;max-width:300px;margin-top:8px;text-align:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tile{border:0;border-radius:18px;padding:16px 10px;color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #0003;text-align:center}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
+.tile .e{font-size:2.2rem;display:block}
+.tile .ar{font-size:1.15rem;font-weight:700;display:block}
+.tile small{font-weight:600;opacity:.92;display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.chip{border:2px solid var(--p);background:#fff;color:var(--p);padding:7px 14px;border-radius:20px;font:inherit;font-weight:800;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--p);color:#fff}
+.card{background:var(--card);border-radius:18px;padding:12px;text-align:center;box-shadow:0 3px 8px #0001;cursor:pointer;border:0;font:inherit;color:inherit;width:100%}
+.card:active{transform:scale(.97)}
+.card .e{font-size:2.6rem}
+.card .ar{font-size:1.7rem;color:var(--pd);font-weight:700}
+.card .l{color:var(--mu);font-size:.8rem;font-style:italic}
+.card .i{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.btn{border:0;background:var(--p);color:#fff;padding:9px 16px;border-radius:14px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--pd)}
+.btn.o{background:#fff;color:var(--p);box-shadow:none;border:2px solid var(--p)}
+.btn.y{background:var(--a);color:#4a3500;box-shadow:0 3px 0 #c88a00}
+.toggle{font-size:.85rem;color:var(--mu);display:flex;align-items:center;gap:4px}
+.dlg{background:#fff;border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 3px 8px #0001}
+.dlg h3{margin:0 0 2px}.dlg .ar.t{font-size:1.4rem;color:var(--pd);font-weight:700}
+.bub{display:flex;margin:10px 0}.bub.r{justify-content:flex-end}
+.bub>div{max-width:86%;padding:9px 13px;border-radius:16px;background:#e8f7f3;cursor:pointer}
+.bub.r>div{background:#fff3d6}
+.bub .w{font-size:.72rem;font-weight:800;color:var(--mu)}
+.bub .ar{font-size:1.4rem}
+.bub .l{font-size:.78rem;color:var(--mu);font-style:italic}
+.bub .i{font-size:.88rem}
+.bub.pl>div{outline:3px solid var(--a)}
+.vid{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:14px;box-shadow:0 3px 8px #0001}
+.vid .fr{position:relative;padding-top:56.25%;background:#10282e;color:#fff}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:.9rem;opacity:.85}
+.vid .tx{padding:10px 14px}.vid .tx b{display:block}.vid .tx small{color:var(--mu)}
+.q{background:#fff;border-radius:20px;padding:16px;text-align:center;box-shadow:0 3px 10px #0001}
+.q .pr{font-size:3.4rem;margin:4px 0}.q .pr.ar{font-size:3rem;color:var(--pd);font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opt{border:3px solid #d5ece7;background:#fff;border-radius:16px;padding:12px 6px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;color:var(--tx)}
+.opt.ar{font-size:1.5rem;font-weight:700}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.bar{height:10px;background:#d5ece7;border-radius:6px;overflow:hidden;margin-bottom:10px}.bar>i{display:block;height:100%;background:var(--a);transition:width .3s}
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.mc{aspect-ratio:1/1;border:0;border-radius:14px;font:inherit;font-weight:800;font-size:.95rem;background:var(--b);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;box-shadow:0 3px 0 #0003}
+.mc.ar{font-size:1.35rem;font-weight:700}
+.mc.up{background:#fff;color:var(--tx);border:3px solid var(--b)}
+.mc.done{background:var(--ok);color:#fff;border-color:var(--ok);opacity:.85}
+.end{text-align:center;background:#fff;border-radius:20px;padding:24px}.end .big{font-size:3rem}
+.status{font-size:.75rem;color:var(--mu);text-align:center;margin-top:18px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:8px 16px;border-radius:20px;font-size:.85rem;opacity:0;pointer-events:none;transition:.3s;z-index:9;max-width:90%}
+#toast.s{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div style="font-size:1.8rem">🌙</div>
+  <h1>Belajar Bahasa Arab<small>Kelas 3 Madrasah Ibtidaiyah</small></h1>
+  <div class="stars" id="stars">⭐ 0</div>
+</header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="toast"></div>
+
+<script>
+/* ============ PENGATURAN (silakan ubah) ============ */
+const CONFIG = {
+  // Tempel ID Google Sheet di sini. ID ada di URL: docs.google.com/spreadsheets/d/<ID>/edit
+  // Kosongkan agar memakai data bawaan.
+  SHEET_ID: "1oMeEUlaaJwXPRniQQyOmj94hCkYJVKNDze9pYMe3EIM",
+  TAB_MUFRODAT: "Mufrodat",
+  TAB_PERCAKAPAN: "Percakapan",
+  TAB_VIDEO: "Video"
+};
+/* ============ DATA BAWAAN (dipakai jika Sheet belum diisi / tidak bisa dibuka) ============ */
+const DEFAULT_DATA = {"mufrodat": [["Mata Pelajaran", "الرِّيَاضِيَّاتُ", "ar-riyādhiyyāt", "Matematika", "➕"], ["Mata Pelajaran", "اللُّغَةُ الْعَرَبِيَّةُ", "al-lughah al-‘arabiyyah", "Bahasa Arab", "🗣️"], ["Mata Pelajaran", "اللُّغَةُ الْإِنْدُونِيسِيَّةُ", "al-lughah al-indūnīsiyyah", "Bahasa Indonesia", "🇮🇩"], ["Mata Pelajaran", "الْعُلُومُ", "al-‘ulūm", "IPA (Sains)", "🔬"], ["Mata Pelajaran", "الْقُرْآنُ وَالْحَدِيثُ", "al-qur'ān wal-ḥadīts", "Al-Qur'an Hadis", "📖"], ["Mata Pelajaran", "الْعَقِيدَةُ وَالْأَخْلَاقُ", "al-‘aqīdah wal-akhlāq", "Akidah Akhlak", "🤲"], ["Mata Pelajaran", "الْفِقْهُ", "al-fiqh", "Fikih", "🕋"], ["Mata Pelajaran", "التَّارِيخُ الْإِسْلَامِيُّ", "at-tārīkh al-islāmī", "Sejarah Kebudayaan Islam", "🕌"], ["Mata Pelajaran", "الرَّسْمُ", "ar-rasm", "Menggambar (Seni)", "🎨"], ["Mata Pelajaran", "التَّرْبِيَةُ الْبَدَنِيَّةُ", "at-tarbiyah al-badaniyyah", "Pendidikan Jasmani (PJOK)", "🤸"], ["Olahraga", "كُرَةُ الْقَدَمِ", "kuratul qadam", "Sepak bola", "⚽"], ["Olahraga", "كُرَةُ السَّلَّةِ", "kuratus sallah", "Bola basket", "🏀"], ["Olahraga", "كُرَةُ الطَّائِرَةِ", "kuratuth thā'irah", "Bola voli", "🏐"], ["Olahraga", "كُرَةُ الرِّيشَةِ", "kuratur rīsyah", "Bulu tangkis", "🏸"], ["Olahraga", "تِنِس الطَّاوِلَةِ", "tinis ath-thāwilah", "Tenis meja", "🏓"], ["Olahraga", "السِّبَاحَةُ", "as-sibāḥah", "Berenang", "🏊"], ["Olahraga", "الْجَرْيُ", "al-jary", "Lari", "🏃"], ["Olahraga", "رُكُوبُ الدَّرَّاجَةِ", "rukūbud darrājah", "Bersepeda", "🚴"], ["Hewan", "أَسَدٌ", "asadun", "Singa", "🦁"], ["Hewan", "فِيلٌ", "fīlun", "Gajah", "🐘"], ["Hewan", "قِطَّةٌ", "qiththatun", "Kucing", "🐱"], ["Hewan", "كَلْبٌ", "kalbun", "Anjing", "🐶"], ["Hewan", "حِصَانٌ", "ḥiṣānun", "Kuda", "🐴"], ["Hewan", "بَقَرَةٌ", "baqarah", "Sapi", "🐄"], ["Hewan", "خَرُوفٌ", "kharūfun", "Domba", "🐑"], ["Hewan", "دَجَاجَةٌ", "dajājatun", "Ayam", "🐔"], ["Hewan", "عُصْفُورٌ", "‘uṣfūrun", "Burung", "🐦"], ["Hewan", "سَمَكَةٌ", "samakatun", "Ikan", "🐟"], ["Hewan", "أَرْنَبٌ", "arnabun", "Kelinci", "🐰"], ["Hewan", "جَمَلٌ", "jamalun", "Unta", "🐪"], ["Hewan", "قِرْدٌ", "qirdun", "Monyet", "🐒"], ["Hewan", "بَطَّةٌ", "baththatun", "Bebek", "🦆"], ["Hewan", "فَأْرٌ", "fa'run", "Tikus", "🐭"], ["Hewan", "ثُعْبَانٌ", "tsu‘bānun", "Ular", "🐍"], ["Penyakit", "صُدَاعٌ", "ṣudā‘un", "Sakit kepala", "🤕"], ["Penyakit", "حُمَّى", "ḥummā", "Demam", "🤒"], ["Penyakit", "سُعَالٌ", "su‘ālun", "Batuk", "😷"], ["Penyakit", "زُكَامٌ", "zukāmun", "Pilek", "🤧"], ["Penyakit", "أَلَمُ الْأَسْنَانِ", "alamul asnān", "Sakit gigi", "🦷"], ["Penyakit", "أَلَمُ الْبَطْنِ", "alamul baṭni", "Sakit perut", "🤢"], ["Penyakit", "أَلَمُ الْعَيْنِ", "alamul ‘ayni", "Sakit mata", "👁️"], ["Penyakit", "أَلَمُ الْحَلْقِ", "alamul ḥalqi", "Sakit tenggorokan", "😮"], ["Penyakit", "جُرْحٌ", "jurḥun", "Luka", "🩹"], ["Penyakit", "طَبِيبٌ", "ṭabībun", "Dokter", "👨‍⚕️"], ["Penyakit", "دَوَاءٌ", "dawā'un", "Obat", "💊"], ["Penyakit", "مُسْتَشْفَى", "mustasyfā", "Rumah sakit", "🏥"]], "percakapan": [["salam", "التَّحِيَّةُ فِي الْمَدْرَسَةِ", "Salam di Sekolah", "أَحْمَدُ", "السَّلَامُ عَلَيْكُمْ يَا مُحَمَّدُ.", "as-salāmu ‘alaikum yā Muḥammad.", "Assalamu'alaikum, Muhammad."], ["salam", "التَّحِيَّةُ فِي الْمَدْرَسَةِ", "Salam di Sekolah", "مُحَمَّدٌ", "وَعَلَيْكُمُ السَّلَامُ يَا أَحْمَدُ.", "wa ‘alaikumus salām yā Aḥmad.", "Wa'alaikumussalam, Ahmad."], ["salam", "التَّحِيَّةُ فِي الْمَدْرَسَةِ", "Salam di Sekolah", "أَحْمَدُ", "كَيْفَ حَالُكَ؟", "kaifa ḥāluka?", "Bagaimana kabarmu?"], ["salam", "التَّحِيَّةُ فِي الْمَدْرَسَةِ", "Salam di Sekolah", "مُحَمَّدٌ", "أَنَا بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ. وَأَنْتَ؟", "ana bikhairin, walḥamdulillāh. wa anta?", "Aku baik, alhamdulillah. Kamu?"], ["salam", "التَّحِيَّةُ فِي الْمَدْرَسَةِ", "Salam di Sekolah", "أَحْمَدُ", "أَنَا بِخَيْرٍ أَيْضًا.", "ana bikhairin aiḍan.", "Aku juga baik."], ["salam", "التَّحِيَّةُ فِي الْمَدْرَسَةِ", "Salam di Sekolah", "مُحَمَّدٌ", "هَيَّا نَدْخُلِ الْفَصْلَ.", "hayyā nadkhulil fashla.", "Ayo kita masuk kelas."], ["kelas", "فِي الْفَصْلِ", "Di Dalam Kelas", "الْأُسْتَاذَةُ", "صَبَاحُ الْخَيْرِ يَا أَطْفَالُ.", "ṣabāḥul khair yā aṭfāl.", "Selamat pagi, anak-anak."], ["kelas", "فِي الْفَصْلِ", "Di Dalam Kelas", "التَّلَامِيذُ", "صَبَاحُ النُّورِ يَا أُسْتَاذَةُ.", "ṣabāḥun nūr yā ustādzah.", "Selamat pagi, Bu Guru."], ["kelas", "فِي الْفَصْلِ", "Di Dalam Kelas", "الْأُسْتَاذَةُ", "افْتَحُوا الْكُتُبَ.", "iftaḥul kutub.", "Bukalah buku."], ["kelas", "فِي الْفَصْلِ", "Di Dalam Kelas", "الْأُسْتَاذَةُ", "اُكْتُبُوا الدَّرْسَ.", "uktubud dars.", "Tulislah pelajaran."], ["kelas", "فِي الْفَصْلِ", "Di Dalam Kelas", "فَاطِمَةُ", "مِنْ فَضْلِكِ يَا أُسْتَاذَةُ، أُرِيدُ أَنْ أَسْأَلَ.", "min faḍliki yā ustādzah, urīdu an as'al.", "Mohon maaf Bu Guru, saya ingin bertanya."], ["kelas", "فِي الْفَصْلِ", "Di Dalam Kelas", "الْأُسْتَاذَةُ", "تَفَضَّلِي يَا فَاطِمَةُ.", "tafaḍḍalī yā Fāṭimah.", "Silakan, Fatimah."], ["kantin", "فِي الْمَقْصِفِ", "Di Kantin Sekolah", "عَلِيٌّ", "أَنَا جَائِعٌ.", "ana jā'i‘un.", "Aku lapar."], ["kantin", "فِي الْمَقْصِفِ", "Di Kantin Sekolah", "سَارَةُ", "هَيَّا نَذْهَبْ إِلَى الْمَقْصِفِ.", "hayyā nadzhab ilal maqṣif.", "Ayo kita pergi ke kantin."], ["kantin", "فِي الْمَقْصِفِ", "Di Kantin Sekolah", "الْبَائِعُ", "مَاذَا تُرِيدُ؟", "mādzā turīd?", "Kamu mau apa?"], ["kantin", "فِي الْمَقْصِفِ", "Di Kantin Sekolah", "عَلِيٌّ", "أُرِيدُ خُبْزًا وَمَاءً، مِنْ فَضْلِكَ.", "urīdu khubzan wa mā'an, min faḍlika.", "Aku mau roti dan air, tolong."], ["kantin", "فِي الْمَقْصِفِ", "Di Kantin Sekolah", "الْبَائِعُ", "تَفَضَّلْ.", "tafaḍḍal.", "Silakan."], ["kantin", "فِي الْمَقْصِفِ", "Di Kantin Sekolah", "عَلِيٌّ", "كَمِ الثَّمَنُ؟", "kamits tsaman?", "Berapa harganya?"], ["kantin", "فِي الْمَقْصِفِ", "Di Kantin Sekolah", "الْبَائِعُ", "ثَلَاثَةُ آلَافِ رُوبِيَّةٍ.", "tsalātsatu ālāfi rūbiyyah.", "Tiga ribu rupiah."], ["kantin", "فِي الْمَقْصِفِ", "Di Kantin Sekolah", "عَلِيٌّ", "شُكْرًا.", "syukran.", "Terima kasih."], ["kantin", "فِي الْمَقْصِفِ", "Di Kantin Sekolah", "الْبَائِعُ", "عَفْوًا.", "‘afwan.", "Sama-sama."], ["uks", "فِي غُرْفَةِ الصِّحَّةِ", "Di Ruang Kesehatan (UKS)", "الطَّالِبُ", "السَّلَامُ عَلَيْكُمْ يَا دُكْتُورُ.", "as-salāmu ‘alaikum yā duktūr.", "Assalamu'alaikum, Dokter."], ["uks", "فِي غُرْفَةِ الصِّحَّةِ", "Di Ruang Kesehatan (UKS)", "الطَّبِيبُ", "وَعَلَيْكُمُ السَّلَامُ. مَا بِكَ؟", "wa ‘alaikumus salām. mā bika?", "Wa'alaikumussalam. Kamu kenapa?"], ["uks", "فِي غُرْفَةِ الصِّحَّةِ", "Di Ruang Kesehatan (UKS)", "الطَّالِبُ", "عِنْدِي صُدَاعٌ وَحُمَّى.", "‘indī ṣudā‘un wa ḥummā.", "Aku sakit kepala dan demam."], ["uks", "فِي غُرْفَةِ الصِّحَّةِ", "Di Ruang Kesehatan (UKS)", "الطَّبِيبُ", "خُذْ هَذَا الدَّوَاءَ وَاشْرَبِ الْمَاءَ.", "khudz hādzad dawā'a wasyrabil mā'a.", "Minumlah obat ini dan minum air."], ["uks", "فِي غُرْفَةِ الصِّحَّةِ", "Di Ruang Kesehatan (UKS)", "الطَّالِبُ", "شُكْرًا يَا دُكْتُورُ.", "syukran yā duktūr.", "Terima kasih, Dokter."], ["uks", "فِي غُرْفَةِ الصِّحَّةِ", "Di Ruang Kesehatan (UKS)", "الطَّبِيبُ", "شَفَاكَ اللَّهُ.", "syafākallāh.", "Semoga Allah menyembuhkanmu."]], "video": [["Mufrodat: Mata Pelajaran", "Mata Pelajaran", "", "Tempel link YouTube/Google Drive di kolom url"], ["Mufrodat: Olahraga", "Olahraga", "", "Tempel link YouTube/Google Drive di kolom url"], ["Mufrodat: Hewan-hewan", "Hewan", "", "Tempel link YouTube/Google Drive di kolom url"], ["Mufrodat: Penyakit", "Penyakit", "", "Tempel link YouTube/Google Drive di kolom url"], ["Percakapan: Di Sekolah", "Percakapan", "", "Tempel link YouTube/Google Drive di kolom url"]]};
+/* ================================================== */
+
+const CAT_STYLE = {
+  "Mata Pelajaran":{e:"📚",c:"#3a86ff",ar:"الْمَوَادُّ الدِّرَاسِيَّةُ"},
+  "Olahraga":{e:"⚽",c:"#f77f00",ar:"الرِّيَاضَةُ"},
+  "Hewan":{e:"🦁",c:"#2a9d4a",ar:"الْحَيَوَانَاتُ"},
+  "Penyakit":{e:"🤒",c:"#ef476f",ar:"الْأَمْرَاضُ"}
+};
+const FALLBACK_COLORS=["#8338ec","#0f9d8a","#fb5607","#3a86ff"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+let DB={muf:[],per:[],vid:[],src:"bawaan"};
+let S={view:"home",cat:null,showL:true,showI:true,game:null,mode:null,quiz:null,mem:null,saved:{nama:"",bintang:0,best:{}}};
+
+/* ---------- penyimpanan lokal ---------- */
+function load(){try{const j=JSON.parse(localStorage.getItem("ba3")||"null");if(j)S.saved=Object.assign(S.saved,j)}catch(e){}}
+function save(){try{localStorage.setItem("ba3",JSON.stringify(S.saved))}catch(e){}}
+function addStars(n){S.saved.bintang+=n;save();$("#stars").textContent="⭐ "+S.saved.bintang}
+
+/* ---------- suara ---------- */
+let AC;
+function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.type="sine";o.frequency.value=ok?880:200;g.gain.value=.12;o.start();o.stop(AC.currentTime+(ok?.15:.3))}catch(e){}}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("s");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("s"),2600)}
+let AUD={},curAudio=null;
+function audioUrl(u){u=(u||"").trim();if(!u)return "";const m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/open\?id=([\w-]+)/);return m?`https://drive.google.com/uc?export=download&id=${m[1]}`:u}
+function stopAll(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(curAudio){try{curAudio.pause()}catch(e){}curAudio=null}}
+function playFile(url,done,fail){
+  const a=new Audio(url);curAudio=a;let ended=false;
+  a.onended=()=>{ended=true;done&&done()};
+  a.onerror=()=>{if(!ended){ended=true;fail&&fail()}};
+  a.play().catch(()=>{if(!ended){ended=true;fail&&fail()}});
+}
+function hasArVoice(){return "speechSynthesis" in window&&speechSynthesis.getVoices().some(v=>/^ar/i.test(v.lang))}
+function speak(text,done){
+  stopAll();
+  const online=()=>playFile("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q="+encodeURIComponent(text),done,()=>{toast("Suara tidak bisa diputar. Periksa volume/internet, atau isi kolom audio di Sheet.");done&&done()});
+  const synth=()=>{const u=new SpeechSynthesisUtterance(text);u.lang="ar-SA";u.rate=.8;
+    const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;
+    u.onend=()=>done&&done();u.onerror=()=>online();speechSynthesis.speak(u)};
+  const f=AUD[text];
+  if(f)return playFile(f,done,()=>hasArVoice()?synth():online());
+  if(hasArVoice())return synth();
+  online();
+}
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+
+/* ---------- ambil data Google Sheet ---------- */
+function parseCSV(t){
+  const rows=[];let r=[],c="",q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+    else if(ch=='"')q=true;
+    else if(ch==","){r.push(c);c=""}
+    else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;r.push(c);rows.push(r);r=[];c=""}
+    else c+=ch}
+  if(c!==""||r.length){r.push(c);rows.push(r)}
+  return rows.filter(x=>x.some(v=>v.trim()!==""));
+}
+async function fetchTab(tab){
+  const url=`https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
+  const res=await fetch(url);if(!res.ok)throw new Error(tab+" "+res.status);
+  const rows=parseCSV(await res.text());if(rows.length<2)return [];
+  const h=rows[0].map(x=>x.trim().toLowerCase());
+  return rows.slice(1).map(r=>{const o={};h.forEach((k,i)=>o[k]=(r[i]||"").trim());return o});
+}
+async function loadData(){
+  const d=DEFAULT_DATA;
+  DB.muf=d.mufrodat.map(r=>({kat:r[0],ar:r[1],lat:r[2],id:r[3],e:r[4],au:r[5]||""}));
+  DB.per=d.percakapan.map(r=>({id:r[0],jar:r[1],jid:r[2],w:r[3],ar:r[4],lat:r[5],idn:r[6],au:r[7]||""}));
+  DB.vid=d.video.map(r=>({judul:r[0],kat:r[1],url:r[2],desk:r[3]}));
+  DB.src="bawaan";
+  if(!CONFIG.SHEET_ID)return;
+  try{
+    const [m,p,v]=await Promise.all([fetchTab(CONFIG.TAB_MUFRODAT),fetchTab(CONFIG.TAB_PERCAKAPAN),fetchTab(CONFIG.TAB_VIDEO).catch(()=>[])]);
+    const mm=m.filter(x=>x.arab&&x.indonesia).map(x=>({kat:x.kategori||"Lainnya",ar:x.arab,lat:x.latin,id:x.indonesia,e:x.emoji,au:x.audio}));
+    const pp=p.filter(x=>x.arab).map(x=>({id:x.id||x.judul_indonesia,jar:x.judul_arab,jid:x.judul_indonesia,w:x.pembicara,ar:x.arab,lat:x.latin,idn:x.indonesia,au:x.audio}));
+    const vv=v.filter(x=>x.judul).map(x=>({judul:x.judul,kat:x.kategori,url:x.url,desk:x.deskripsi}));
+    if(mm.length)DB.muf=mm;if(pp.length)DB.per=pp;if(vv.length)DB.vid=vv;
+    DB.src=(mm.length||pp.length)?"Google Sheet":"bawaan";
+  }catch(e){console.warn(e);DB.src="bawaan (Sheet tidak bisa dibuka)"}
+}
+function buildAud(){AUD={};[...DB.muf,...DB.per].forEach(x=>{const u=audioUrl(x.au);if(u)AUD[x.ar]=u})}
+const cats=()=>[...new Set(DB.muf.map(x=>x.kat))];
+const catStyle=(k)=>CAT_STYLE[k]||{e:"⭐",c:FALLBACK_COLORS[cats().indexOf(k)%4],ar:""};
+
+/* ---------- tampilan ---------- */
+const NAV=[["home","🏠","Beranda"],["muf","🔤","Mufrodat"],["per","💬","Percakapan"],["vid","🎬","Video"],["game","🎮","Game"]];
+function go(v){stopAll();S.view=v;S.game=null;S.quiz=null;S.mem=null;render();scrollTo(0,0)}
+function render(){
+  $("#nav").innerHTML=NAV.map(n=>`<button class="${S.view==n[0]?"on":""}" data-go="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join("");
+  const f={home:vHome,muf:vMuf,per:vPer,vid:vVid,game:vGame}[S.view];$("#app").innerHTML=f();
+  $("#stars").textContent="⭐ "+S.saved.bintang;
+}
+function vHome(){
+  const tiles=cats().map(k=>{const s=catStyle(k);return `<button class="tile" style="background:${s.c}" data-cat="${esc(k)}"><span class="e">${s.e}</span><span class="ar">${s.ar}</span><small>${esc(k)}</small></button>`}).join("");
+  return `<div class="hero"><div class="ar">مَرْحَبًا بِكُمْ!</div>
+  <div>${S.saved.nama?`Halo, <b>${esc(S.saved.nama)}</b>! Yuk belajar bahasa Arab 🌟`:"Selamat datang! Siapa namamu?"}</div>
+  <input id="nama" placeholder="Tulis namamu di sini" value="${esc(S.saved.nama)}" maxlength="20"></div>
+  <h2>📖 Pilih Mufrodat</h2><div class="grid">${tiles}</div>
+  <h2 style="margin-top:20px">Lainnya</h2><div class="grid">
+  <button class="tile" style="background:#8338ec" data-go="per"><span class="e">💬</span><span class="ar">الْمُحَادَثَةُ</span><small>Percakapan di Sekolah</small></button>
+  <button class="tile" style="background:#fb5607" data-go="vid"><span class="e">🎬</span><span class="ar">الْفِيدْيُو</span><small>Video Belajar</small></button>
+  <button class="tile" style="background:#e63946" data-go="game"><span class="e">🎮</span><span class="ar">اللُّعْبَةُ</span><small>Game Seru</small></button></div>
+  <div class="status">Sumber data: ${esc(DB.src)} · <a href="#" data-reload>muat ulang</a></div>`;
+}
+function vMuf(){
+  const ks=cats();if(!S.cat||!ks.includes(S.cat))S.cat=ks[0];
+  const items=DB.muf.filter(x=>x.kat==S.cat);
+  return `<h2>🔤 Mufrodat (Kosakata)</h2>
+  <div class="chips">${ks.map(k=>`<button class="chip ${k==S.cat?"on":""}" data-cat="${esc(k)}">${catStyle(k).e} ${esc(k)}</button>`).join("")}</div>
+  <div class="row"><label class="toggle"><input type="checkbox" data-t="showL" ${S.showL?"checked":""}> Cara baca</label><span class="toggle">👆 Ketuk kartu untuk mendengar</span></div>
+  <div class="grid">${items.map(x=>`<button class="card" data-say="${esc(x.ar)}"><div class="e">${esc(x.e)}</div><div class="ar">${esc(x.ar)}</div>${S.showL?`<div class="l">${esc(x.lat)}</div>`:""}<div class="i">${esc(x.id)}</div></button>`).join("")}</div>`;
+}
+function dialogs(){const m=new Map();DB.per.forEach(r=>{if(!m.has(r.id))m.set(r.id,{jar:r.jar,jid:r.jid,l:[]});m.get(r.id).l.push(r)});return [...m.values()]}
+function vPer(){
+  const ds=dialogs();
+  return `<h2>💬 Percakapan di Sekolah</h2>
+  <div class="row"><label class="toggle"><input type="checkbox" data-t="showL" ${S.showL?"checked":""}> Cara baca</label><label class="toggle"><input type="checkbox" data-t="showI" ${S.showI?"checked":""}> Arti</label></div>
+  ${ds.map((d,di)=>{const who=[...new Set(d.l.map(x=>x.w))];return `<div class="dlg"><div class="ar t">${esc(d.jar)}</div><h3>${esc(d.jid)}</h3>
+  <button class="btn y" data-playall="${di}">▶ Dengarkan semua</button>
+  ${d.l.map((x,li)=>`<div class="bub ${who.indexOf(x.w)%2?"r":""}" id="b${di}_${li}"><div data-say="${esc(x.ar)}"><div class="w ar">${esc(x.w)}</div><div class="ar">${esc(x.ar)}</div>${S.showL&&x.lat?`<div class="l">${esc(x.lat)}</div>`:""}${S.showI?`<div class="i">${esc(x.idn)}</div>`:""}</div></div>`).join("")}</div>`}).join("")}`;
+}
+function ytEmbed(u){
+  if(!u)return "";let m;
+  if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/))return `https://www.youtube-nocookie.com/embed/${m[1]}`;
+  if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))return `https://drive.google.com/file/d/${m[1]}/preview`;
+  return "";
+}
+function vVid(){
+  return `<h2>🎬 Video Pembelajaran</h2>`+(DB.vid.length?DB.vid.map(v=>{const e=ytEmbed(v.url);
+  return `<div class="vid"><div class="fr">${e?`<iframe src="${esc(e)}" title="${esc(v.judul)}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<div class="ph">Video belum diisi.<br>Isi kolom <b>url</b> di tab Video pada Google Sheet.</div>`}</div>
+  <div class="tx"><b>${esc(v.judul)}</b><small>${esc(v.kat||"")}${v.desk?" · "+esc(v.desk):""}</small></div></div>`}).join(""):"<p>Belum ada video.</p>");
+}
+function vGame(){
+  if(S.quiz)return qView();if(S.mem)return memView();
+  return `<h2>🎮 Game Edukasi</h2><div class="row"><label class="toggle">Kategori:
+  <select id="gcat" style="font:inherit;padding:6px;border-radius:10px;border:2px solid #cfe9e4"><option value="">Semua</option>${cats().map(k=>`<option ${S.gcat==k?"selected":""}>${esc(k)}</option>`).join("")}</select></label></div>
+  <div class="grid">
+  <button class="tile" style="background:#3a86ff" data-play="arti"><span class="e">🧠</span>Tebak Arti<small>Arab → Indonesia</small></button>
+  <button class="tile" style="background:#2a9d4a" data-play="gambar"><span class="e">🖼️</span>Tebak Gambar<small>Gambar → Arab</small></button>
+  <button class="tile" style="background:#fb5607" data-play="dengar"><span class="e">👂</span>Tebak Suara<small>Dengar & pilih</small></button>
+  <button class="tile" style="background:#8338ec" data-play="memori"><span class="e">🃏</span>Kartu Pasangan<small>Cocokkan Arab & arti</small></button></div>
+  <p class="status">Setiap jawaban benar = ⭐ bintang. Total bintangmu: ${S.saved.bintang}</p>`;
+}
+const pool=(need)=>DB.muf.filter(x=>(!S.gcat||x.kat==S.gcat)&&(!need||x[need]));
+
+/* ---------- kuis ---------- */
+function startQuiz(mode){
+  const p=pool(mode=="gambar"?"e":null);
+  if(p.length<4){toast("Data kategori ini terlalu sedikit (minimal 4)");return}
+  S.mode=mode;S.quiz={qs:shuffle(p).slice(0,10),i:0,sc:0,locked:false};qNext();
+}
+function qNext(){const q=S.quiz;if(q.i<q.qs.length){const it=q.qs[q.i];
+  const others=shuffle(pool(S.mode=="gambar"?"e":null).filter(x=>x.id!=it.id)).slice(0,3);
+  q.cur=it;q.opts=shuffle([it,...others]);q.locked=false}
+  render();if(q.i<q.qs.length&&S.mode=="dengar")setTimeout(()=>speak(q.cur.ar),300)}
+function qView(){
+  const q=S.quiz;
+  if(q.i>=q.qs.length){const best=S.saved.best[S.mode]||0;const nb=q.sc>best;if(nb){S.saved.best[S.mode]=q.sc;save()}
+    return `<div class="end"><div class="big">${q.sc>=80?"🏆":q.sc>=50?"🌟":"💪"}</div><h2>${q.sc>=80?"Mumtaz! (مُمْتَاز)":q.sc>=50?"Jayyid! (جَيِّد)":"Ayo coba lagi!"}</h2>
+    <p>Skormu: <b>${q.sc}</b> / ${q.qs.length*10}${nb?" · 🎉 Rekor baru!":""}</p><button class="btn" data-play="${S.mode}">Main lagi</button> <button class="btn o" data-go="game">Menu game</button></div>`}
+  const it=q.cur,m=S.mode;
+  const prompt=m=="arti"?`<div class="pr ar">${esc(it.ar)}</div><button class="btn o" data-say="${esc(it.ar)}">🔊 Dengar</button>`
+    :m=="gambar"?`<div class="pr">${esc(it.e)}</div><div>Apa bahasa Arabnya?</div>`
+    :`<button class="btn y" data-say="${esc(it.ar)}" style="font-size:1.6rem;padding:14px 26px">🔊</button><div style="margin-top:6px">Dengarkan, lalu pilih artinya</div>`;
+  return `<div class="bar"><i style="width:${q.i/q.qs.length*100}%"></i></div><div class="row" style="justify-content:space-between"><b>Soal ${q.i+1}/${q.qs.length}</b><b>Skor: ${q.sc}</b></div>
+  <div class="q">${prompt}<div class="opts">${q.opts.map((o,k)=>`<button class="opt ${m=="gambar"?"ar":""}" data-opt="${k}">${m=="gambar"?esc(o.ar):m=="dengar"?esc((o.e||"")+" "+o.id):esc(o.id)}</button>`).join("")}</div></div>`;
+}
+function answer(k,btn){
+  const q=S.quiz;if(q.locked)return;q.locked=true;
+  const ok=q.opts[k].id==q.cur.id;beep(ok);
+  btn.classList.add(ok?"ok":"bad");
+  if(!ok){const i=q.opts.findIndex(o=>o.id==q.cur.id);document.querySelectorAll(".opt")[i].classList.add("ok")}
+  if(ok){q.sc+=10;addStars(1)}
+  if(S.mode!="arti"||ok)speak(q.cur.ar);
+  setTimeout(()=>{q.i++;qNext()},1300);
+}
+
+/* ---------- kartu pasangan ---------- */
+function startMem(){
+  const p=shuffle(pool()).slice(0,6);if(p.length<4){toast("Data kategori ini terlalu sedikit (minimal 4)");return}
+  const cards=shuffle(p.flatMap((x,i)=>[{k:i,t:x.ar,ar:1,say:x.ar},{k:i,t:x.id,ar:0}])).map((c,i)=>({...c,n:i,st:"down"}));
+  S.mem={cards,pick:[],moves:0,done:0,lock:false,total:p.length};render();
+}
+function memView(){
+  const m=S.mem;
+  if(m.done==m.total){const st=m.moves<=m.total+3?3:m.moves<=m.total*2?2:1;
+    return `<div class="end"><div class="big">🎉</div><h2>Hebat! Semua pasangan ketemu</h2><p>${m.moves} langkah · ${"⭐".repeat(st)}</p><button class="btn" data-play="memori">Main lagi</button> <button class="btn o" data-go="game">Menu game</button></div>`}
+  return `<h2>🃏 Kartu Pasangan</h2><div class="row" style="justify-content:space-between"><span>Cocokkan tulisan Arab dengan artinya</span><b>Langkah: ${m.moves}</b></div>
+  <div class="mem">${m.cards.map(c=>`<button class="mc ${c.ar&&c.st!="down"?"ar":""} ${c.st=="up"?"up":""} ${c.st=="done"?"done":""}" data-mc="${c.n}">${c.st=="down"?"❓":esc(c.t)}</button>`).join("")}</div>`;
+}
+function flip(n){
+  const m=S.mem;if(m.lock)return;const c=m.cards[n];if(c.st!="down")return;
+  c.st="up";m.pick.push(c);if(c.say)speak(c.say);render();
+  if(m.pick.length==2){m.moves++;m.lock=true;const [a,b]=m.pick;
+    if(a.k==b.k){setTimeout(()=>{a.st=b.st="done";m.done++;m.pick=[];m.lock=false;beep(1);addStars(2);render()},500)}
+    else setTimeout(()=>{a.st=b.st="down";m.pick=[];m.lock=false;beep(0);render()},1000)}
+}
+
+/* ---------- aksi klik ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-go],[data-cat],[data-say],[data-play],[data-opt],[data-mc],[data-playall],[data-reload]");if(!t)return;
+  const d=t.dataset;
+  if(d.reload!==undefined){e.preventDefault();loadData().then(()=>{buildAud();render()});return}
+  if(d.go){go(d.go);return}
+  if(d.cat){S.cat=d.cat;S.view="muf";render();scrollTo(0,0);return}
+  if(d.say){speak(d.say);return}
+  if(d.opt!==undefined){answer(+d.opt,t);return}
+  if(d.mc!==undefined){flip(+d.mc);return}
+  if(d.play){d.play=="memori"?startMem():startQuiz(d.play);return}
+  if(d.playall!==undefined){playAll(+d.playall)}
+});
+document.addEventListener("change",e=>{
+  if(e.target.dataset.t){S[e.target.dataset.t]=e.target.checked;render()}
+  if(e.target.id=="gcat"){S.gcat=e.target.value}
+});
+document.addEventListener("input",e=>{if(e.target.id=="nama"){S.saved.nama=e.target.value.slice(0,20);save()}});
+function playAll(di){
+  const d=dialogs()[di];let i=0;
+  const next=()=>{document.querySelectorAll(".bub.pl").forEach(x=>x.classList.remove("pl"));if(i>=d.l.length)return;
+    const el=$("#b"+di+"_"+i);el&&el.classList.add("pl");el&&el.scrollIntoView({block:"center",behavior:"smooth"});
+    speak(d.l[i].ar,()=>{i++;setTimeout(next,400)})};
+  next();
+}
+
+load();render();
+loadData().then(()=>{buildAud();render()});
+</script>
+</body>
+</html>
